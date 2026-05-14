@@ -24,7 +24,7 @@ class CartController extends Controller
     $validator = Validator::make($request->all(), [
         'nama_product' => 'required|string',
         'jumlah' => 'required|numeric|min:1',
-    ], [
+    ],[
         'nama_product.required' => 'Input Tidak Boleh Kosong',
         'nama_product.string' => 'Tipe Data Salah',
         'jumlah.required' => 'Input Tidak Boleh Kosong',

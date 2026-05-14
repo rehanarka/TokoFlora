@@ -1,45 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Toko Flora</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <title>Login - Toko Flora</title>
     @vite('resources/css/app.css')
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
     <link rel="icon" href="{{ asset('/images/logo_flora.png') }}">
 </head>
-<body class=" relative bg-gradient-to-t from-blue-900 to-white min-h-screen overflow-y-hidden" ontouchstart="">
-  <nav class="fixed bg-white/10 backdrop-blur-lg shadow-md border-b border-white/40 top-0 left-0 right-0 h-16 w-full z-50">
-    <div class="max-w-7xl mx-auto text-[27px] px-4 font-bold font-playfair flex justify-between items-center text-blue-600/30 space-x-4 h-full">  
-      <a href="https://maps.app.goo.gl/vMwvPzauRwqmhACXA?g_st=ic" class="transition-transform transform origin-left hover:scale-110 active:scale-95 px-2 py-1 bg-white/50 hover:bg-gray-300 rounded-3xl shadow-md z-10" target="_blank">
-        Location
-      </a>
-      <a href="https://wa.me/6283877701318" class="transition-transform transform origin-center hover:scale-110 active:scale-95 px-2 py-1 bg-white/50 hover:bg-gray-300 rounded-3xl shadow-md z-10" target="_blank">
-        Contact
-      </a>
-    </div>
-  </nav>
-  <main class="pt-16 relative min-h-screen flex items-center justify-center">
-    <div class="bg-white/40 size-80 justify-center flex flex-col items-center rounded-3xl z-10 overflow-hidden animate-fade-up">
-        <img src="{{ asset('/images/layered-wave.svg') }}" class="rotate-180 w-full bottom-0 absolute object-bottom z-0" alt="">
-        <form autocomplete="off" method="POST" action="{{ route('login') }}" class="flex flex-col">
-          @csrf
-          <h1 class="font-serif font-extrabold text-4xl mt-5 text-blue-600/60 text-center bg-white/30 rounded-lg p-2 drop-shadow-2xl mb-10 border border-white/50  ring-1 ring-white animate-glow">LOGIN</h1>
-          <input name="username" autocomplete="off" type="text" placeholder="Username" class="bg-white/30 px-2 font-serif border focus:placeholder-transparent border-white placeholder:font-serif placeholder:pl-2 mb-4  z-10">
-          <input name="password" type="password" placeholder="Password" class="bg-white/30 px-2 focus:placeholder-transparent border border-white placeholder:font-serif placeholder:pl-2 mb-4 z-10">
-          <button type="submit" class="bg-white/60 mt-4 py-1 px-4 z-10 hover:animate-glow hover:scale-110 text-blue-600/60 rounded-2xl font-serif font-semibold transform active:scale-50 duration-150">
-            Submit
-          </button>
-          @if ($errors->any())
-            <p class="text-red-600 mt-2 z-40">{{ $errors->first() }}</p>
-          @endif
-        </form>
-    </div>
-  </main>
+<body class="min-h-screen bg-stone-100 text-slate-900 antialiased">
+    <main class="grid min-h-screen lg:grid-cols-[1.08fr_0.92fr]">
+        <section class="relative hidden overflow-hidden bg-emerald-950 lg:block">
+            <img src="{{ asset('/images/shop.png') }}" alt="Toko Flora" class="absolute inset-0 h-full w-full object-cover opacity-45">
+            <div class="absolute inset-0 bg-gradient-to-br from-emerald-950 via-emerald-950/85 to-slate-950/55"></div>
+            <div class="relative flex h-full flex-col justify-between p-12 text-white">
+                <div class="flex items-center gap-3">
+                    <span class="grid h-12 w-12 place-items-center rounded-lg bg-white">
+                        <img src="{{ asset('/images/logo_flora.PNG') }}" alt="Logo Toko Flora" class="h-9 w-9 object-contain">
+                    </span>
+                    <div>
+                        <p class="font-playfair text-2xl font-bold leading-none">Toko Flora</p>
+                        <p class="text-sm text-emerald-100">Inventory & POS</p>
+                    </div>
+                </div>
 
+                <div class="max-w-xl">
+                    <p class="mb-4 text-sm font-semibold uppercase tracking-[0.24em] text-amber-200"></p>
+                    <h1 class="font-playfair text-6xl font-bold leading-tight">Kelola stok, jualan, dan riwayat dalam satu tempat.</h1>
+                </div>
+            </div>
+        </section>
 
-</body> 
+        <section class="flex items-center justify-center px-5 py-10">
+            <div class="w-full max-w-md">
+                <div class="mb-8 lg:hidden">
+                    <div class="flex items-center gap-3">
+                        <span class="grid h-12 w-12 place-items-center rounded-lg bg-white shadow-sm">
+                            <img src="{{ asset('/images/logo_flora.PNG') }}" alt="Logo Toko Flora" class="h-9 w-9 object-contain">
+                        </span>
+                        <div>
+                            <p class="font-playfair text-2xl font-bold leading-none text-emerald-950">Toko Flora</p>
+                            <p class="text-sm text-slate-500">Inventory & POS</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="rounded-lg border border-stone-200 bg-white p-6 shadow-sm sm:p-8">
+                    <div class="mb-7">
+                        <p class="text-sm font-semibold uppercase tracking-[0.18em] text-emerald-700">Masuk</p>
+                        <h2 class="mt-2 text-3xl font-extrabold text-slate-950">Selamat datang</h2>
+                        <p class="mt-2 text-sm text-slate-500">Gunakan akun toko untuk lanjut ke dashboard.</p>
+                    </div>
+
+                    <form autocomplete="off" method="POST" action="{{ route('login') }}" class="space-y-4">
+                        @csrf
+                        <label class="block">
+                            <span class="form-label">Username</span>
+                            <input name="username" type="text" autocomplete="off" class="form-input" placeholder="Masukkan username" required autofocus>
+                        </label>
+                        <label class="block">
+                            <span class="form-label">Password</span>
+                            <input name="password" type="password" class="form-input" placeholder="Masukkan password" required>
+                        </label>
+
+                        @if ($errors->any())
+                            <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">{{ $errors->first() }}</div>
+                        @endif
+
+                        <button type="submit" class="btn-primary w-full">Masuk Dashboard</button>
+                    </form>
+
+                    <div class="mt-6 flex items-center justify-between text-sm">
+                        <a href="https://maps.app.goo.gl/vMwvPzauRwqmhACXA?g_st=ic" target="_blank" class="font-semibold text-emerald-800 hover:text-emerald-950">Lokasi toko</a>
+                        <a href="https://wa.me/6283877701318" target="_blank" class="font-semibold text-emerald-800 hover:text-emerald-950">Kontak</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
 </html>
